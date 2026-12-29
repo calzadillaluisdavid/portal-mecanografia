@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Mecanografía Online Gratis en Español | Curso, Test PPM y Oposiciones{% endblock %}
+{% block description %}Mejora tu velocidad al teclado gratis y sin registro: práctica instantánea en teclado español ISO (Ñ y tildes), curso de 15 lecciones y simulador de oposiciones.{% endblock %}
+{% block canonical %}{{ base_url }}/{% endblock %}
+{% block og_url %}{{ base_url }}/{% endblock %}
+
+{% block content %}
+<section class="intro-bar">
+  <div>
+    <span class="amber-tag">Teclado Español ISO · 100% Gratuito · Sin registro</span>
+    <h1>Estudio de Mecanografía en Español</h1>
+    <p class="intro-sub">Haz clic en el panel y empieza a escribir al instante. Mide tus PPM reales, sigue el curso de 15 lecciones o entrena para oposiciones.</p>
+  </div>
+  <div class="local-badge" aria-live="polite">
+    <span>Tu récord: <strong id="home-best-ppm" class="mono">0 PPM</strong></span>
+    <span>Lecciones: <strong id="home-lessons-done" class="mono">0/15</strong></span>
+  </div>
+</section>
+
+<!-- ESTUDIO INTERACTIVO LISTO PARA TECLEAR EN PORTADA -->
+<section id="typing-studio" class="studio-deck" data-mode="test" aria-label="Área de práctica rápida">
+  <div class="deck-toolbar">
+    <div class="tool-group">
+      <button type="button" class="pill-opt" data-duration="30">30 s</button>
+      <button type="button" class="pill-opt is-active" data-duration="60">1 min</button>
+      <button type="button" class="pill-opt" data-duration="180">3 min</button>
+    </div>
+
+    <div class="live-metrics" aria-live="polite">
+      <div class="metric"><span>PPM</span><strong id="stat-ppm" class="mono">0</strong></div>
+      <div class="metric"><span>WPM</span><strong id="stat-wpm" class="mono">0</strong></div>
+      <div class="metric"><span>Precisión</span><strong id="stat-acc" class="mono">100%</strong></div>
+      <div class="metric metric-amber"><span>Tiempo</span><strong id="stat-time" class="mono">01:00</strong></div>
+    </div>
+
+    <div class="tool-group">
+      <button type="button" id="btn-sound" class="icon-toggle is-active" title="Activar/desactivar sonido mecánico">🔊 Click</button>
+      <button type="button" id="btn-toggle-kb" class="icon-toggle is-active" title="Mostrar/ocultar teclado">⌨ Teclado</button>
+      <button type="button" id="btn-toggle-hands" class="icon-toggle is-active" title="Mostrar/ocultar manos guía">👐 Manos</button>
+      <button type="button" id="btn-restart" class="btn-amber-sm">↻ Reiniciar</button>
+    </div>
+
+  </div>
+
+  <!-- Pantalla de texto -->
+  <div id="typing-stage" class="typing-stage" tabindex="0" role="textbox" aria-label="Texto de práctica, haz clic y empieza a escribir">
+    <div id="text-display" class="text-display mono">Cargando ejercicio...</div>
+    <input type="text" id="hidden-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Entrada de escritura">
+    <div id="stage-focus-hint" class="focus-hint">Haz clic aquí o pulsa cualquier tecla para empezar</div>
+  </div>
+
+  <!-- Indicador de dedo + barra de progreso -->
+  <div class="finger-strip">
+    <div class="progress-rail"><span id="progress-fill" style="width: 0%"></span></div>
+    <p id="finger-guide" class="finger-guide">Coloca tus índices en <strong>F</strong> y <strong>J</strong> y empieza a escribir.</p>
+  </div>
+
+  <!-- Resultados al terminar -->
+  <div id="result-overlay" class="result-panel" hidden>
+    <div class="result-head">
+      <div>
+        <span class="amber-tag">Sesión completada</span>
+        <h2 id="res-headline">¡Buen trabajo!</h2>
+      </div>
+      <button type="button" id="btn-next-action" class="btn-amber">Nuevo ejercicio →</button>
+    </div>
+    <div class="result-kpis">
+      <div><span>PPM Netas</span><strong id="res-ppm" class="mono">0</strong></div>
+      <div><span>WPM</span><strong id="res-wpm" class="mono">0</strong></div>
+      <div><span>Precisión</span><strong id="res-acc" class="mono">100%</strong></div>
+      <div><span>Errores</span><strong id="res-err" class="mono">0</strong></div>
+    </div>
+    <p id="res-weak-note" class="res-note"></p>
+  </div>
+
+  <!-- Teclado Mecánico Español ISO interactivo -->
+  <div id="keyboard-chassis" class="keyboard-chassis" aria-hidden="true"></div>
+</section>
+
+<!-- ACCESO A LOS 4 MODOS ESPECIALIZADOS -->
+<section class="modes-grid" aria-label="Modos de entrenamiento">
+  {% for p in paginas %}
+  <a href="/{{ p.slug }}/" class="mode-card">
+    <span class="mode-kicker">{{ p.etiqueta }}</span>
+    <h2>{{ p.h1 }}</h2>
+    <p>{{ p.resumen_corto }}</p>
+    <span class="mode-link">Entrar al modo →</span>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

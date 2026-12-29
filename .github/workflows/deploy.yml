@@ -1,0 +1,39 @@
+name: Compilar y desplegar mecanografia.utilhoy.com.es
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar Python y Jinja2
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 3. Compilar sitio estático en dist/
+        run: |
+          pip install -r requirements.txt
+          python build.py
+
+      - name: 4. Preparar SSH hacia VPS IONOS
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H ${{ secrets.VPS_HOST }} >> ~/.ssh/known_hosts
+
+      - name: 5. Sincronizar dist/ en /var/www/mecanografia.utilhoy.com.es
+        run: |
+          rsync -avz --delete \
+            --chmod=D755,F644 \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            dist/ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/var/www/mecanografia.utilhoy.com.es/

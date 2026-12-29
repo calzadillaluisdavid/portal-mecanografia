@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pagina.titulo_seo }}{% endblock %}
+{% block description %}{{ pagina.meta_desc }}{% endblock %}
+{% block canonical %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
+{% block og_url %}{{ base_url }}/{{ pagina.slug }}/{% endblock %}
+{% block og_title %}{{ pagina.titulo_seo }}{% endblock %}
+{% block og_desc %}{{ pagina.meta_desc }}{% endblock %}
+
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for faq in pagina.faqs %}
+    {
+      "@type": "Question",
+      "name": {{ faq.pregunta | tojson }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ faq.respuesta | tojson }}
+      }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="crumbs" aria-label="Ruta">
+  <a href="/">MecaHoy</a> <span>/</span> <span>{{ pagina.h1 }}</span>
+</nav>
+
+<section class="intro-bar">
+  <div>
+    <span class="amber-tag">{{ pagina.etiqueta }}</span>
+    <h1>{{ pagina.h1 }}</h1>
+    <p class="intro-sub">{{ pagina.subtitulo }}</p>
+  </div>
+</section>
+
+<!-- ESTUDIO INTERACTIVO CONFIGURADO AL MODO DE LA PÁGINA -->
+<section id="typing-studio" class="studio-deck" data-mode="{{ pagina.modo }}" aria-label="Estudio interactivo">
+  <div class="deck-toolbar">
+    <!-- CONTROLES ESPECÍFICOS POR MODO -->
+    <div class="tool-group">
+      {% if pagina.modo == 'curso' %}
+      <select id="lesson-select" class="deck-select" aria-label="Seleccionar lección del curso">
+        {% for l in lecciones.curso %}
+        <option value="{{ l.id }}">{{ l.titulo }}</option>
+        {% endfor %}
+      </select>
+      {% elif pagina.modo == 'test' %}
+      <button type="button" class="pill-opt" data-duration="30">30 s</button>
+      <button type="button" class="pill-opt is-active" data-duration="60">1 min</button>
+      <button type="button" class="pill-opt" data-duration="180">3 min</button>
+      <button type="button" class="pill-opt" data-duration="300">5 min</button>
+      {% elif pagina.modo == 'oposiciones' %}
+      <select id="opo-select" class="deck-select" aria-label="Seleccionar texto legal">
+        {% for o in lecciones.oposiciones %}
+        <option value="{{ o.id }}">{{ o.titulo }}</option>
+        {% endfor %}
+      </select>
+      <button type="button" class="pill-opt is-active" data-duration="60">1 min</button>
+      <button type="button" class="pill-opt" data-duration="300">5 min</button>
+      <button type="button" class="pill-opt" data-duration="600">10 min</button>
+      <select id="penalty-select" class="deck-select" aria-label="Penalización por error">
+        <option value="1">Penalización: −1 puls./error</option>
+        <option value="2" selected>Penalización: −2 puls./error</option>
+        <option value="3">Penalización: −3 puls./error</option>
+        <option value="5">Penalización: −5 puls./error</option>
+      </select>
+      {% elif pagina.modo == 'laboratorio' %}
+      <button type="button" id="btn-gen-weak" class="btn-amber-sm">⚡ Mis teclas débiles</button>
+      <button type="button" class="pill-opt is-active" data-drill="tildes_enie">Ñ y Tildes</button>
+      <button type="button" class="pill-opt" data-drill="signos">Signos ¿?¡!</button>
+      <button type="button" class="pill-opt" data-drill="numeros">Números</button>
+      <button type="button" class="pill-opt" data-drill="codigo">Código { }</button>
+      {% endif %}
+    </div>
+
+    <div class="live-metrics" aria-live="polite">
+      <div class="metric">
+        <span>{% if pagina.modo == 'oposiciones' %}PPM Netas{% else %}PPM{% endif %}</span>
+        <strong id="stat-ppm" class="mono">0</strong>
+      </div>
+      <div class="metric"><span>WPM</span><strong id="stat-wpm" class="mono">0</strong></div>
+      <div class="metric"><span>Precisión</span><strong id="stat-acc" class="mono">100%</strong></div>
+      <div class="metric metric-amber"><span>Tiempo</span><strong id="stat-time" class="mono">00:00</strong></div>
+    </div>
+
+    <div class="tool-group">
+      <button type="button" id="btn-sound" class="icon-toggle is-active" title="Activar/desactivar sonido mecánico">🔊 Click</button>
+      <button type="button" id="btn-toggle-kb" class="icon-toggle is-active" title="Mostrar/ocultar teclado">⌨ Teclado</button>
+      <button type="button" id="btn-toggle-hands" class="icon-toggle is-active" title="Mostrar/ocultar manos guía">👐 Manos</button>
+      <button type="button" id="btn-restart" class="btn-amber-sm">↻ Reiniciar</button>
+    </div>
+
+  </div>
+
+  <!-- Área de escritura -->
+  <div id="typing-stage" class="typing-stage" tabindex="0" role="textbox" aria-label="Área de mecanografía">
+    <div id="text-display" class="text-display mono">Cargando...</div>
+    <input type="text" id="hidden-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Entrada de escritura">
+    <div id="stage-focus-hint" class="focus-hint">Haz clic aquí o pulsa cualquier tecla para empezar</div>
+  </div>
+
+  <div class="finger-strip">
+    <div class="progress-rail"><span id="progress-fill" style="width: 0%"></span></div>
+    <p id="finger-guide" class="finger-guide">Coloca tus índices en <strong>F</strong> y <strong>J</strong>.</p>
+  </div>
+
+  <!-- Panel de resultados -->
+  <div id="result-overlay" class="result-panel" hidden>
+    <div class="result-head">
+      <div>
+        <span class="amber-tag">Resultado registrado en tu navegador</span>
+        <h2 id="res-headline">¡Ejercicio completado!</h2>
+      </div>
+      <button type="button" id="btn-next-action" class="btn-amber">Siguiente →</button>
+    </div>
+    <div class="result-kpis">
+      <div><span>PPM Netas</span><strong id="res-ppm" class="mono">0</strong></div>
+      <div><span>WPM</span><strong id="res-wpm" class="mono">0</strong></div>
+      <div><span>Precisión</span><strong id="res-acc" class="mono">100%</strong></div>
+      <div><span>Errores</span><strong id="res-err" class="mono">0</strong></div>
+    </div>
+    <p id="res-weak-note" class="res-note"></p>
+  </div>
+
+  <!-- Teclado Mecánico Español ISO -->
+  <div id="keyboard-chassis" class="keyboard-chassis" aria-hidden="true"></div>
+</section>
+
+{% if pagina.modo == 'curso' %}
+<!-- MAPA VISUAL DE LAS 15 LECCIONES CON PROGRESO LOCAL -->
+<section class="panel-dark" aria-labelledby="map-title">
+  <div class="panel-head-row">
+    <h2 id="map-title">Mapa del curso (15 lecciones)</h2>
+    <span id="course-progress-label" class="mono amber-text">0 / 15 completadas</span>
+  </div>
+  <div id="lesson-grid" class="lesson-grid">
+    {% for l in lecciones.curso %}
+    <button type="button" class="lesson-pill" data-lesson-id="{{ l.id }}">
+      <span class="lp-id mono">{{ l.id }}</span>
+      <strong>{{ l.titulo.split('·')[1] | trim }}</strong>
+      <small>{{ l.enfoque }}</small>
+      <span class="lp-status" data-status-for="{{ l.id }}">Pendiente</span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if pagina.modo == 'laboratorio' %}
+<!-- PANEL DE ESTADÍSTICAS DE TECLAS DÉBILES -->
+<section class="panel-dark" aria-labelledby="heat-title">
+  <div class="panel-head-row">
+    <h2 id="heat-title">Tus teclas con mayor tasa de error (Mapa de calor)</h2>
+    <button type="button" id="btn-reset-stats" class="icon-toggle">Reiniciar estadísticas</button>
+  </div>
+  <p class="panel-sub">Las teclas en rojo en el teclado superior superan el 8% de fallos. Practica unos minutos para ver tu diagnóstico personal.</p>
+  <div id="weak-keys-list" class="weak-keys-list"></div>
+</section>
+{% endif %}
+
+<section class="panel-dark tip-strip">
+  <h2>Consejo de técnica</h2>
+  <p>{{ pagina.consejo }}</p>
+</section>
+
+<section class="panel-dark" aria-labelledby="faq-h2">
+  <h2 id="faq-h2">Preguntas frecuentes</h2>
+  <div class="faq-list">
+    {% for faq in pagina.faqs %}
+    <details {% if loop.first %}open{% endif %}>
+      <summary>{{ faq.pregunta }}</summary>
+      <p>{{ faq.respuesta }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="modes-grid modes-3" aria-label="Otros modos">
+  {% for otra in relacionadas %}
+  <a href="/{{ otra.slug }}/" class="mode-card">
+    <span class="mode-kicker">{{ otra.etiqueta }}</span>
+    <h3>{{ otra.h1 }}</h3>
+    <span class="mode-link">Abrir →</span>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

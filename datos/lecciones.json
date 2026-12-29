@@ -1,0 +1,133 @@
+{
+  "curso": [
+    {
+      "id": "L01",
+      "titulo": "01 · Fila guía: índices y corazones (F J D K)",
+      "enfoque": "F J D K + Espacio",
+      "texto": "fjfj dkdj fjdk jfkd ffdj kkdj fjdk dfjk jfdk fjdk dffj kjjk dfkj fjdk jfkd dkjf fjdk"
+    },
+    {
+      "id": "L02",
+      "titulo": "02 · Fila guía completa (ASDF JKLÑ)",
+      "enfoque": "A S D F J K L Ñ",
+      "texto": "asdf jklñ asdf jklñ sala fada lasa falla salda falda aña daña saña lada faja jaja asdf jklñ"
+    },
+    {
+      "id": "L03",
+      "titulo": "03 · Centro de la fila guía (G y H)",
+      "enfoque": "G H con índices",
+      "texto": "fghj jhgf gala haga hall haga faja gasa hada saga halaga halla salgas dadas falla gala haga"
+    },
+    {
+      "id": "L04",
+      "titulo": "04 · Palabras reales en la fila guía",
+      "enfoque": "Fluidez fila central",
+      "texto": "la sala alta da a la falda las hadas hallan la sal la faja da gala a la casa dada la falla"
+    },
+    {
+      "id": "L05",
+      "titulo": "05 · Fila superior izquierda (Q W E R T)",
+      "enfoque": "Q W E R T",
+      "texto": "qwert trewq fresa tres red ser sed era arte tarde resta querer traer estar tres tardes frescas"
+    },
+    {
+      "id": "L06",
+      "titulo": "06 · Fila superior derecha (Y U I O P)",
+      "enfoque": "Y U I O P",
+      "texto": "yuiop poiuy ojo puro piso tipo julio pulso apoyo patio ruido limpio propio opuesto usuario"
+    },
+    {
+      "id": "L07",
+      "titulo": "07 · Integración filas superior y guía",
+      "enfoque": "Ritmo natural",
+      "texto": "el operador prepara su puesto de trabajo diario para lograr respuestas claras y seguras hoy"
+    },
+    {
+      "id": "L08",
+      "titulo": "08 · Fila inferior izquierda (Z X C V B)",
+      "enfoque": "Z X C V B",
+      "texto": "zxcvb bvcxz voz vez caza brazo barco clave vaca texto exacto breve avance cabeza cruce base"
+    },
+    {
+      "id": "L09",
+      "titulo": "09 · Fila inferior derecha (N M , . -)",
+      "enfoque": "N M coma y punto",
+      "texto": "nm,. mano, mente, norma, camino. un buen ritmo mantiene manos firmes, mente calma y orden."
+    },
+    {
+      "id": "L10",
+      "titulo": "10 · Dominio de la letra Ñ en español",
+      "enfoque": "Meñique derecho en Ñ",
+      "texto": "mañana otoño España sueño diseño año pequeño niño señal añadir campaña desempeño montaña leña"
+    },
+    {
+      "id": "L11",
+      "titulo": "11 · Mayúsculas con Shift izquierdo y derecho",
+      "enfoque": "Shift opuesto",
+      "texto": "Madrid, Sevilla, Valencia y Bilbao. Luis prepara el Informe Anual de Enero para la Agencia."
+    },
+    {
+      "id": "L12",
+      "titulo": "12 · Tildes en español (á é í ó ú)",
+      "enfoque": "Tecla ´ + vocal",
+      "texto": "cálculo rápido, práctica útil, número mínimo, información técnica, sesión pública y código común."
+    },
+    {
+      "id": "L13",
+      "titulo": "13 · Signos españoles (¿? ¡! : ;)",
+      "enfoque": "Puntuación completa",
+      "texto": "¿Qué velocidad alcanzas hoy? ¡Excelente ritmo! Nota: revisa comas, puntos; evita mirar abajo."
+    },
+    {
+      "id": "L14",
+      "titulo": "14 · Fila numérica superior (12345 67890)",
+      "enfoque": "Números y fechas",
+      "texto": "2027 1450 31.60 89.60 el expediente 4829/2027 suma 1250 euros en 14 pagas y 30 dias exactos."
+    },
+    {
+      "id": "L15",
+      "titulo": "15 · Prueba final de graduación en español",
+      "enfoque": "Texto real completo",
+      "texto": "La constancia diaria transforma cualquier habilidad técnica en un hábito automático. Cuando mantienes los dedos relajados sobre la fila guía y confías en tu memoria muscular, la escritura fluye con claridad, precisión y sin esfuerzo."
+    }
+  ],
+  "palabras_test": [
+    "tiempo", "trabajo", "persona", "españa", "cuenta", "sistema", "número", "proyecto",
+    "ciudad", "cambio", "forma", "parte", "mundo", "equipo", "proceso", "público",
+    "servicio", "empresa", "usuario", "teclado", "práctica", "rápido", "camino", "mañana",
+    "ejemplo", "informe", "cálculo", "medida", "control", "objetivo", "gestión", "dato",
+    "archivo", "página", "correo", "enlace", "estudio", "escuela", "diseño", "código",
+    "palabra", "escritura", "precisión", "velocidad", "resultado", "respuesta", "pregunta",
+    "solución", "derecho", "contrato", "salario", "factura", "horario", "energía", "ahorro",
+    "calidad", "seguridad", "acceso", "registro", "espacio", "modelo", "norma", "trámite",
+    "oficina", "pantalla", "memoria", "ejercicio", "progreso", "historia", "futuro", "presente",
+    "pequeño", "grande", "nuevo", "claro", "simple", "exacto", "diario", "mensual", "anual",
+    "siempre", "nunca", "ahora", "después", "antes", "durante", "también", "además", "porque",
+    "aunque", "mientras", "cuando", "donde", "hacia", "sobre", "entre", "desde", "hasta",
+    "añadir", "escribir", "revisar", "mejorar", "conseguir", "mantener", "resolver", "mostrar",
+    "confirmar", "preparar", "organizar", "generar", "enviar", "recibir", "guardar", "buscar"
+  ],
+  "oposiciones": [
+    {
+      "id": "OP01",
+      "titulo": "Constitución Española — Arts. 1, 9 y 14",
+      "texto": "España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político. La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado. Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico. Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social. Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas."
+    },
+    {
+      "id": "OP02",
+      "titulo": "Ley 39/2015 (LPACAP) — Procedimiento y Plazos",
+      "texto": "Las Administraciones Públicas están obligadas a dictar resolución expresa y a notificarla en todos los procedimientos cualquiera que sea su forma de iniciación. Siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, cuando los plazos se señalen por días, se entiende que éstos son hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos. Los interesados en un procedimiento administrativo tienen derecho a conocer, en cualquier momento, el estado de la tramitación de los procedimientos en los que tengan la condición de interesados, el sentido del silencio administrativo que corresponda y el órgano competente para su instrucción y resolución."
+    },
+    {
+      "id": "OP03",
+      "titulo": "TREBEP y Administración Electrónica (Ley 40/2015)",
+      "texto": "Las Administraciones Públicas sirven con objetividad los intereses generales y actúan de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la Constitución, a la Ley y al Derecho. Los empleados públicos deberán desempeñar con diligencia las tareas que tengan asignadas y velar por los intereses generales con sujeción y observancia de la Constitución y del resto del ordenamiento jurídico. El funcionamiento electrónico del sector público garantiza la integridad, veracidad y actualización de la información, permitiendo a la ciudadanía presentar solicitudes, escritos y comunicaciones mediante registro electrónico en cualquier día y hora del año."
+    }
+  ],
+  "drills": {
+    "tildes_enie": "Mañana será un día único: diseñaríamos rápida documentación técnica sobre España, otoño, estadística, público, cálculo, teléfono, compañía, campaña, comunicación y gestión económica.",
+    "signos": "¿Cuándo empieza la sesión? ¡Atención! Revisa: (1) comas, (2) puntos y coma; «comillas», guiones - y porcentajes: 21%, 15% y 31,60%. ¿Todo correcto? ¡Perfecto!",
+    "numeros": "2027 15.876 18.004 31,60% 89,60 474,10 12345 67890 REF-2027/0948 Factura 0042: 1.240,50 + 260,51 = 1.501,01 euros.",
+    "codigo": "const calc = (neto, irpf = 0.15) => ({ bruto: +(neto / (1 - irpf)).toFixed(2) }); if (list.length > 0 && ok !== false) { return data[0]; }"
+  }
+}

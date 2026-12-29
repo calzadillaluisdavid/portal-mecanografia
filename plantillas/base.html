@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Mecanografía UtilHoy | Curso Gratis, Test PPM y Oposiciones{% endblock %}</title>
+  <meta name="description" content="{% block description %}Practica mecanografía online gratis en teclado español (con Ñ y tildes): curso de 15 lecciones, test de velocidad PPM/WPM, simulador de oposiciones y mapa de calor.{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{% block canonical %}{{ base_url }}/{% endblock %}">
+  <meta name="theme-color" content="#1B1917">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="{% block og_url %}{{ base_url }}/{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Mecanografía Online Gratis — UtilHoy{% endblock %}">
+  <meta property="og:description" content="{% block og_desc %}Estudio minimalista de mecanografía en español con teclado mecánico interactivo, curso y modo oposiciones.{% endblock %}">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B1917'/%3E%3Crect x='11' y='10' width='42' height='38' rx='9' fill='%23F4EFE6'/%3E%3Crect x='11' y='44' width='42' height='9' rx='4' fill='%23F97316'/%3E%3Ctext x='32' y='35' text-anchor='middle' font-family='monospace' font-weight='800' font-size='22' fill='%231B1917'%3E%C3%91%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+
+  {% block schema %}{% endblock %}
+</head>
+<body>
+  <header class="studio-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-keycap" aria-hidden="true">Ñ</span>
+        <span class="brand-title">Meca<strong>Hoy</strong></span>
+      </a>
+
+      <nav class="studio-nav" aria-label="Modos de práctica">
+        <a href="/curso-mecanografia-gratis/">Curso (15)</a>
+        <a href="/test-velocidad-mecanografia/">Test PPM</a>
+        <a href="/mecanografia-oposiciones-administrativo/">Oposiciones</a>
+        <a href="/practicar-teclas-dificiles/">Teclas débiles</a>
+        <a href="https://utilhoy.com.es/" class="nav-home">UtilHoy ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-inner">
+      <p>
+        Progreso guardado en tu navegador (<code>localStorage</code>) · Sin cuentas ni rastreadores · Teclado Español ISO.
+      </p>
+      <p class="footer-links">
+        © {{ anio }} <a href="https://utilhoy.com.es/">UtilHoy</a> ·
+        <a href="https://laboral.utilhoy.com.es/">Laboral</a> ·
+        <a href="https://autonomos.utilhoy.com.es/">Autónomos</a> ·
+        <a href="https://luz.utilhoy.com.es/">LuzHoy</a> ·
+        <a href="https://utilhoy.com.es/aviso-legal/">Aviso Legal</a> ·
+        <a href="https://utilhoy.com.es/privacidad/">Privacidad</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/typing.js" defer></script>
+</body>
+</html>

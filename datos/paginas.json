@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "curso-mecanografia-gratis",
+    "titulo_seo": "Curso de Mecanografía Gratis Online (15 Lecciones en Teclado Español)",
+    "meta_desc": "Aprende mecanografía desde cero gratis con 15 lecciones progresivas en teclado español (con Ñ y tildes), guía visual de dedos y seguimiento de progreso local.",
+    "h1": "Curso de Mecanografía desde Cero",
+    "etiqueta": "15 lecciones · Teclado Español ISO (Ñ + tildes)",
+    "subtitulo": "Domina las 4 filas del teclado sin mirar las teclas: empieza por la fila guía (ASDF JKLÑ), suma tildes y signos españoles y desbloquea tu velocidad real.",
+    "modo": "curso",
+    "resumen_corto": "15 lecciones progresivas desde la fila guía hasta tildes, signos españoles y textos completos.",
+    "consejo": "Durante las primeras 5 lecciones prioriza siempre el 98% de precisión frente a la velocidad. La memoria muscular se fija mucho más rápido cuando escribes lento y sin mirar abajo que cuando tecleas rápido corrigiendo errores.",
+    "faqs": [
+      {
+        "pregunta": "¿Cuántos minutos al día conviene practicar mecanografía?",
+        "respuesta": "Entre 15 y 20 minutos diarios de forma constante rinden mucho más que una sesión larga de dos horas el fin de semana. En 3 o 4 semanas de práctica diaria notarás que tus dedos encuentran las teclas automáticamente."
+      },
+      {
+        "pregunta": "¿Se guarda mi progreso si no creo una cuenta?",
+        "respuesta": "Sí. Tus lecciones completadas, récords de PPM y estadísticas por tecla se guardan automáticamente en el almacenamiento local de tu navegador (localStorage) sin enviar ningún dato a servidores externos."
+      },
+      {
+        "pregunta": "¿Cómo coloco las manos en la posición base?",
+        "respuesta": "Apoya los dedos índices sobre las teclas F y J (tienen una pequeña marca en relieve para encontrarlas sin mirar). El resto de dedos descansan de forma natural sobre A-S-D y K-L-Ñ, con ambos pulgares sobre la barra espaciadora."
+      }
+    ]
+  },
+  {
+    "slug": "test-velocidad-mecanografia",
+    "titulo_seo": "Test de Velocidad de Mecanografía Online (PPM y WPM en Español)",
+    "meta_desc": "Mide tu velocidad real escribiendo en español en 30 segundos, 1, 3 o 5 minutos. Calcula tus pulsaciones por minuto (PPM), palabras por minuto (WPM) y precisión.",
+    "h1": "Test de Velocidad de Mecanografía",
+    "etiqueta": "Cronómetro 30 s · 1 min · 3 min · 5 min",
+    "subtitulo": "Comprueba cuántas pulsaciones por minuto (PPM) y palabras por minuto (WPM) alcanzas en español con palabras reales y acentuación correcta.",
+    "modo": "test",
+    "resumen_corto": "Mide tus PPM y WPM reales en pruebas cronometradas de 30 segundos a 5 minutos.",
+    "consejo": "En España la métrica estándar de referencia son las Pulsaciones Por Minuto (PPM), donde 1 palabra estándar equivale a 5 pulsaciones (por ejemplo, 300 PPM equivalen a 60 WPM).",
+    "faqs": [
+      {
+        "pregunta": "¿Qué velocidad de mecanografía se considera buena?",
+        "respuesta": "La media general ronda las 180–220 PPM (36–44 WPM). A partir de 280–300 PPM se considera un nivel profesional fluido, y superar las 350–400 PPM con más del 97% de precisión te sitúa en nivel avanzado."
+      },
+      {
+        "pregunta": "¿Cuál es la diferencia entre PPM y WPM?",
+        "respuesta": "PPM mide el total de caracteres (letras, espacios y signos) pulsados por minuto. WPM (Words Per Minute) divide esas pulsaciones entre 5 para estandarizar la longitud media de palabra."
+      }
+    ]
+  },
+  {
+    "slug": "mecanografia-oposiciones-administrativo",
+    "titulo_seo": "Mecanografía para Oposiciones (Auxiliar Administrativo y Justicia) · PPM Netas",
+    "meta_desc": "Practica mecanografía para oposiciones en España con textos de la Constitución y Ley 39/2015, pruebas de 1, 5 y 10 minutos y penalización oficial por error.",
+    "h1": "Simulador de Mecanografía para Oposiciones",
+    "etiqueta": "Auxiliar Administrativo · Justicia · PPM Netas",
+    "subtitulo": "Entrena con textos administrativos y jurídicos reales en pruebas de hasta 10 minutos calculando tus Pulsaciones Netas por Minuto según la penalización de tu convocatoria.",
+    "modo": "oposiciones",
+    "resumen_corto": "Textos legales españoles (CE y Ley 39/2015) con cálculo de PPM netas y penalización configurable.",
+    "consejo": "En exámenes oficiales donde cada falta resta 2, 3 o 5 pulsaciones, cometer 15 errores en 10 minutos puede arruinar una prueba rápida. Mantén un ritmo constante sin acelerones y cuida especialmente las tildes y mayúsculas iniciales.",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo se calculan las pulsaciones netas en oposiciones?",
+        "respuesta": "Se toman las pulsaciones brutas correctas, se resta el número de errores multiplicado por el factor de penalización de las bases (habitualmente 1, 2, 3 o 5 pulsaciones por fallo) y se divide entre los minutos de la prueba."
+      },
+      {
+        "pregunta": "¿Cuántas pulsaciones piden en Auxiliar Administrativo o Tramitación Procesal?",
+        "respuesta": "Dependiendo de la administración (Estado, Comunidades Autónomas, Ayuntamientos o Justicia), los mínimos suelen situarse entre 200 y 280 PPM netas, aunque para sacar plaza conviene entrenar de forma estable por encima de 320 PPM."
+      }
+    ]
+  },
+  {
+    "slug": "practicar-teclas-dificiles",
+    "titulo_seo": "Practicar Teclas Difíciles, Tildes, Ñ y Mapa de Calor de Errores",
+    "meta_desc": "Descubre en qué teclas fallas más con el mapa de calor interactivo y genera ejercicios automáticos con tus teclas débiles, tildes españolas, Ñ, números o código.",
+    "h1": "Laboratorio de Teclas Débiles, Tildes y Símbolos",
+    "etiqueta": "Mapa de calor · Entrenamiento adaptativo",
+    "subtitulo": "Analiza automáticamente qué letras te frenan según tu historial local y entrena bloques específicos de tildes (áéíóú), Ñ, signos españoles, números o programación.",
+    "modo": "laboratorio",
+    "resumen_corto": "Mapa de calor sobre el teclado y generador automático de ejercicios con tus teclas con más errores.",
+    "consejo": "Casi todos los bloqueos de velocidad vienen de 4 o 5 teclas concretas (normalmente el meñique derecho en la Ñ y tildes, o el anular izquierdo en W/S/X). Dedicar 5 minutos a tus teclas rojas sube tu media global de inmediato.",
+    "faqs": [
+      {
+        "pregunta": "¿Cómo funciona el generador de teclas débiles?",
+        "respuesta": "Mientras practicas en cualquier sección del portal, tu navegador registra localmente cuántas veces aciertas o fallas cada tecla. Al pulsar 'Entrenar mis teclas débiles', creamos un texto a medida cargado con tus 5 letras con menor precisión."
+      },
+      {
+        "pregunta": "¿Sirve para practicar tildes y signos en teclado español?",
+        "respuesta": "Sí. Cuando el texto pide una vocal acentuada (como á o ó), el teclado interactivo ilumina tanto la tecla de acento (´) como la vocal correspondiente para interiorizar la secuencia exacta."
+      }
+    ]
+  }
+]
