@@ -702,6 +702,12 @@
   const hiddenIn = document.getElementById('hidden-input');
   const progressFill = document.getElementById('progress-fill');
   const resultOverlay = document.getElementById('result-overlay');
+  const resRecEl = document.getElementById('res-recommendation');
+  const resRecDescEl = document.getElementById('res-rec-desc');
+  const resRecLinkEl = document.getElementById('res-rec-link');
+  const btnMetricsHelp = document.getElementById('btn-metrics-help');
+  const metricsHelpPanel = document.getElementById('metrics-help-panel');
+  const btnCloseMetricsHelp = document.getElementById('btn-close-metrics-help');
 
   let lessonsData = null;
   let targetText = '';
@@ -709,6 +715,8 @@
   let cursor = 0;
   let totalTyped = 0;
   let totalErrors = 0;
+  let sessionCharErrors = {};
+  let wakeupGuard = false;
   let startedAt = null;
   let timerId = null;
   let isFinished = false;
@@ -825,12 +833,15 @@
     startedAt = null;
     isFinished = false;
     pendingDeadAccent = false;
+    wakeupGuard = false;
     cursor = 0;
     totalTyped = 0;
     totalErrors = 0;
+    sessionCharErrors = {};
     charStates = new Array(targetText.length).fill(null);
     timeLeft = durationSec;
     resultOverlay.hidden = true;
+    if (resRecEl) resRecEl.hidden = true;
     hiddenIn.value = '';
     renderText();
     updateHUD();
@@ -851,6 +862,191 @@
       }
       updateHUD();
     }, 200);
+  }
+
+  function evaluateSessionRecommendation(acc) {
+    if (totalErrors <= 0 || totalTyped <= 0) return null;
+
+    const buckets = {
+      tildes: 0,
+      enie: 0,
+      mayusculas: 0,
+      numeros: 0,
+      codigo: 0,
+      signos: 0,
+      filaGuia: 0,
+      filaSupIzq: 0,
+      filaSupDer: 0,
+      filaInfIzq: 0,
+      filaInfDer: 0,
+    };
+
+    let maxCharErr = 0;
+    Object.entries(sessionCharErrors).forEach(([ch, cnt]) => {
+      if (cnt > maxCharErr) maxCharErr = cnt;
+      if (/^[ñÑ]$/.test(ch)) buckets.enie += cnt;
+      else if (/^[áéíóúüÁÉÍÓÚÜ]$/.test(ch)) buckets.tildes += cnt;
+      else if (/^[0-9]$/.test(ch)) buckets.numeros += cnt;
+      else if (/^[{}[\]=<>+*/&|^`~_\\$]$/.test(ch)) buckets.codigo += cnt;
+      else if (/^[¿?¡!.,;:\-"'«»()%]$/.test(ch)) buckets.signos += cnt;
+      else {
+        if (ch !== ch.toLowerCase() && ch === ch.toUpperCase()) {
+          buckets.mayusculas += cnt;
+        }
+        const low = ch.toLowerCase();
+        if (/^[asdfghjkl]$/.test(low)) buckets.filaGuia += cnt;
+        else if (/^[qwert]$/.test(low)) buckets.filaSupIzq += cnt;
+        else if (/^[yuiop]$/.test(low)) buckets.filaSupDer += cnt;
+        else if (/^[zxcvb]$/.test(low)) buckets.filaInfIzq += cnt;
+        else if (/^[nm]$/.test(low)) buckets.filaInfDer += cnt;
+      }
+    });
+
+    const tildesEnie = buckets.tildes + buckets.enie;
+    const maxGroupErr = Math.max(
+      tildesEnie,
+      buckets.mayusculas,
+      buckets.numeros,
+      buckets.codigo,
+      buckets.signos,
+      buckets.filaGuia,
+      buckets.filaSupIzq,
+      buckets.filaSupDer,
+      buckets.filaInfIzq,
+      buckets.filaInfDer
+    );
+
+    const hasSeriousErrors = acc < 92 || totalErrors >= 5 || maxCharErr >= 3 || maxGroupErr >= 3;
+    if (!hasSeriousErrors) return null;
+
+    const specialCandidates = [
+      { id: 'tildes_enie', count: tildesEnie },
+      { id: 'mayusculas', count: buckets.mayusculas },
+      { id: 'numeros', count: buckets.numeros },
+      { id: 'codigo', count: buckets.codigo },
+      { id: 'signos', count: buckets.signos },
+    ].sort((a, b) => b.count - a.count);
+
+    const topSpecial = specialCandidates[0];
+    if (topSpecial.count >= 2 && topSpecial.count >= totalErrors * 0.3) {
+      if (topSpecial.id === 'tildes_enie') {
+        if (buckets.enie > 0 && buckets.tildes === 0 && !(mode === 'curso' && currentLessonId === 'L10')) {
+          return {
+            desc: `Se detectaron ${buckets.enie} fallos en la letra Ñ (${acc}% de precisión). Conviene afianzar la posición del meñique derecho:`,
+            label: 'Ir a Lección 10 · Dominio de la Ñ →',
+            href: '/curso-mecanografia-gratis/?leccion=L10',
+          };
+        }
+        if (mode === 'laboratorio' && currentDrill === 'tildes_enie') {
+          return {
+            desc: `Has acumulado ${tildesEnie} errores en tildes y Ñ (${acc}% de precisión). Repasa paso a paso la secuencia ´ + vocal en el curso:`,
+            label: 'Ir a Lección 12 · Tildes en español →',
+            href: '/curso-mecanografia-gratis/?leccion=L12',
+          };
+        }
+        return {
+          desc: `Se han detectado ${tildesEnie} errores en vocales con tilde o Ñ (${acc}% de precisión). Refuerza la acentuación en español con este ejercicio:`,
+          label: 'Practicar Ñ y Tildes →',
+          href: '/practicar-teclas-dificiles/?drill=tildes_enie',
+        };
+      }
+
+      if (topSpecial.id === 'mayusculas') {
+        if (mode === 'curso' && currentLessonId === 'L11') {
+          return {
+            desc: `Has cometido ${buckets.mayusculas} fallos con mayúsculas (${acc}% de precisión). Entrena tus letras con mayor tasa de error:`,
+            label: 'Entrenar mis teclas débiles →',
+            href: '/practicar-teclas-dificiles/?drill=weak',
+          };
+        }
+        return {
+          desc: `Has cometido ${buckets.mayusculas} errores en mayúsculas (${acc}% de precisión). Entrena la coordinación con Shift usando el meñique opuesto:`,
+          label: 'Ir a Lección 11 · Mayúsculas con Shift →',
+          href: '/curso-mecanografia-gratis/?leccion=L11',
+        };
+      }
+
+      if (topSpecial.id === 'numeros') {
+        if (mode === 'laboratorio' && currentDrill === 'numeros') {
+          return {
+            desc: `Acumulaste ${buckets.numeros} errores en cifras (${acc}% de precisión). Consolida los alcances de la fila numérica paso a paso:`,
+            label: 'Ir a Lección 14 · Fila numérica →',
+            href: '/curso-mecanografia-gratis/?leccion=L14',
+          };
+        }
+        return {
+          desc: `Se registraron ${buckets.numeros} fallos en números (${acc}% de precisión). Practica cifras y cantidades de forma específica:`,
+          label: 'Practicar Números →',
+          href: '/practicar-teclas-dificiles/?drill=numeros',
+        };
+      }
+
+      if (topSpecial.id === 'codigo') {
+        return {
+          desc: `Acumulaste ${buckets.codigo} fallos en llaves y operadores (${acc}% de precisión). Refuerza símbolos técnicos con este ejercicio:`,
+          label: 'Practicar Código { } →',
+          href: '/practicar-teclas-dificiles/?drill=codigo',
+        };
+      }
+
+      if (topSpecial.id === 'signos') {
+        if (mode === 'laboratorio' && currentDrill === 'signos') {
+          return {
+            desc: `Se detectaron ${buckets.signos} errores en signos de puntuación (${acc}% de precisión). Repasa su posición en el curso guiado:`,
+            label: 'Ir a Lección 13 · Signos españoles →',
+            href: '/curso-mecanografia-gratis/?leccion=L13',
+          };
+        }
+        return {
+          desc: `Se detectaron ${buckets.signos} errores en puntuación española (${acc}% de precisión). Entrena aperturas ¿? ¡!, comas y dos puntos:`,
+          label: 'Practicar Signos ¿?¡! →',
+          href: '/practicar-teclas-dificiles/?drill=signos',
+        };
+      }
+    }
+
+    const rowCandidates = [
+      { lesson: 'L02', title: 'Lección 02 · Fila guía (ASDF JKLÑ)', count: buckets.filaGuia },
+      { lesson: 'L05', title: 'Lección 05 · Fila superior izq. (QWERT)', count: buckets.filaSupIzq },
+      { lesson: 'L06', title: 'Lección 06 · Fila superior der. (YUIOP)', count: buckets.filaSupDer },
+      { lesson: 'L08', title: 'Lección 08 · Fila inferior izq. (ZXCVB)', count: buckets.filaInfIzq },
+      { lesson: 'L09', title: 'Lección 09 · Fila inferior der. (N M , . -)', count: buckets.filaInfDer },
+    ].sort((a, b) => b.count - a.count);
+
+    const topRow = rowCandidates[0];
+    const letterErrors = rowCandidates.reduce((sum, r) => sum + r.count, 0);
+
+    if (
+      topRow.count >= 3 &&
+      letterErrors > 0 &&
+      topRow.count >= letterErrors * 0.5 &&
+      !(mode === 'curso' && currentLessonId === topRow.lesson)
+    ) {
+      return {
+        desc: `Concentraste ${topRow.count} de tus ${totalErrors} errores en una misma zona del teclado (${acc}% de precisión). Te conviene reforzar esa fila:`,
+        label: `Ir a ${topRow.title} →`,
+        href: `/curso-mecanografia-gratis/?leccion=${topRow.lesson}`,
+      };
+    }
+
+    const topFailedKeys = Object.entries(sessionCharErrors)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([k]) => (k === ' ' ? 'Espacio' : k.toUpperCase()));
+
+    if (mode === 'laboratorio' && currentDrill === 'weak') {
+      return {
+        desc: `Has registrado ${totalErrors} errores (${acc}% de precisión). Afianza la posición base sin mirar el teclado antes de subir el ritmo:`,
+        label: 'Repasar Lección 02 · Fila guía →',
+        href: '/curso-mecanografia-gratis/?leccion=L02',
+      };
+    }
+
+    return {
+      desc: `Has registrado ${totalErrors} errores (${acc}% de precisión), especialmente en ${topFailedKeys.join(', ')}. Practica un ejercicio generado con tus teclas débiles:`,
+      label: 'Entrenar mis teclas débiles →',
+      href: '/practicar-teclas-dificiles/?drill=weak',
+    };
   }
 
   function finishSession() {
@@ -887,6 +1083,16 @@
       nextBtn.textContent = 'Nuevo ejercicio →';
     }
 
+    const rec = evaluateSessionRecommendation(acc);
+    if (resRecEl && resRecDescEl && resRecLinkEl && rec) {
+      resRecDescEl.textContent = rec.desc;
+      resRecLinkEl.textContent = rec.label;
+      resRecLinkEl.setAttribute('href', rec.href);
+      resRecEl.hidden = false;
+    } else if (resRecEl) {
+      resRecEl.hidden = true;
+    }
+
     const worstKeys = Object.entries(store.keyStats)
       .filter(([, s]) => (s.err || 0) > 0)
       .sort((a, b) => b[1].err - a[1].err)
@@ -921,6 +1127,7 @@
     } else {
       charStates[cursor] = 'err';
       totalErrors += 1;
+      sessionCharErrors[expected] = (sessionCharErrors[expected] || 0) + 1;
       store.keyStats[statKey].err += 1;
       playSwitchClick(true);
       flashKeyVisual(ch, true);
@@ -938,21 +1145,56 @@
   }
 
   // =========================================================
-  // 7. EVENTOS DE FOCO, TILDES Y CONTROLES
+  // 7. EVENTOS DE FOCO, TILDES, AYUDA DE SIGLAS Y CONTROLES
   // =========================================================
+  function setMetricsHelpOpen(open) {
+    if (!btnMetricsHelp || !metricsHelpPanel) return;
+    const isOpen = Boolean(open);
+    metricsHelpPanel.hidden = !isOpen;
+    btnMetricsHelp.classList.toggle('is-active', isOpen);
+    btnMetricsHelp.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  if (btnMetricsHelp && metricsHelpPanel) {
+    btnMetricsHelp.addEventListener('click', () => {
+      setMetricsHelpOpen(metricsHelpPanel.hidden);
+    });
+  }
+  if (btnCloseMetricsHelp) {
+    btnCloseMetricsHelp.addEventListener('click', () => {
+      setMetricsHelpOpen(false);
+    });
+  }
+
   stageEl.addEventListener('click', () => hiddenIn.focus());
+  stageEl.addEventListener('focus', () => {
+    if (document.activeElement === stageEl) hiddenIn.focus();
+  });
   hiddenIn.addEventListener('focus', () => stageEl.classList.add('is-focused'));
   hiddenIn.addEventListener('blur', () => stageEl.classList.remove('is-focused'));
 
-  hiddenIn.addEventListener('compositionstart', () => { isComposing = true; });
+  hiddenIn.addEventListener('compositionstart', () => {
+    if (wakeupGuard) return;
+    isComposing = true;
+  });
   hiddenIn.addEventListener('compositionend', () => {
     isComposing = false;
+    if (wakeupGuard) {
+      hiddenIn.value = '';
+      wakeupGuard = false;
+      return;
+    }
     const val = hiddenIn.value;
     hiddenIn.value = '';
     for (const ch of val) handleTypedChar(ch);
   });
 
   hiddenIn.addEventListener('input', () => {
+    if (wakeupGuard) {
+      hiddenIn.value = '';
+      wakeupGuard = false;
+      return;
+    }
     if (isComposing) return;
     const val = hiddenIn.value;
     hiddenIn.value = '';
@@ -960,6 +1202,10 @@
   });
 
   hiddenIn.addEventListener('keydown', (e) => {
+    if (wakeupGuard) {
+      e.preventDefault();
+      return;
+    }
     if (e.key === 'Dead') {
       flashKeyVisual('´', false);
       HandsOverlay.flashTap(false);
@@ -983,17 +1229,56 @@
     }
     if (e.key === 'Escape') {
       e.preventDefault();
+      if (metricsHelpPanel && !metricsHelpPanel.hidden) {
+        setMetricsHelpOpen(false);
+        return;
+      }
       loadTextForCurrentMode();
       hiddenIn.focus();
     }
   });
 
   document.addEventListener('keydown', (e) => {
-    if (document.activeElement && ['SELECT', 'INPUT', 'BUTTON'].includes(document.activeElement.tagName)) {
-      if (document.activeElement !== hiddenIn) return;
+    if (e.key === 'Escape' && metricsHelpPanel && !metricsHelpPanel.hidden) {
+      e.preventDefault();
+      setMetricsHelpOpen(false);
+      return;
     }
-    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+
+    const active = document.activeElement;
+    if (active === hiddenIn || stageEl.classList.contains('is-focused')) return;
+    if (active && active !== stageEl) {
+      if (['SELECT', 'INPUT', 'TEXTAREA'].includes(active.tagName)) return;
+      if (
+        ['BUTTON', 'A', 'SUMMARY'].includes(active.tagName) &&
+        (e.key === 'Enter' || e.key === ' ')
+      ) {
+        return;
+      }
+    }
+
+    if (e.ctrlKey || e.metaKey || e.altKey || isFinished) return;
+    if (
+      [
+        'Tab', 'Escape', 'Shift', 'Control', 'Alt', 'AltGraph', 'Meta',
+        'CapsLock', 'NumLock', 'ScrollLock', 'PageUp', 'PageDown', 'Home', 'End',
+      ].includes(e.key) ||
+      e.key.startsWith('Arrow') ||
+      /^F([1-9]|1[0-2])$/.test(e.key)
+    ) {
+      return;
+    }
+
+    if (e.key.length === 1 || e.key === 'Enter' || e.key === 'Dead' || e.key === 'Backspace') {
+      e.preventDefault();
+      wakeupGuard = true;
+      pendingDeadAccent = false;
+      hiddenIn.value = '';
       hiddenIn.focus();
+      setTimeout(() => {
+        wakeupGuard = false;
+        hiddenIn.value = '';
+      }, 0);
     }
   });
 
@@ -1125,6 +1410,58 @@
     });
   }
 
+  const VALID_LESSON_IDS = new Set([
+    'L01', 'L02', 'L03', 'L04', 'L05',
+    'L06', 'L07', 'L08', 'L09', 'L10',
+    'L11', 'L12', 'L13', 'L14', 'L15',
+  ]);
+  const VALID_DRILL_IDS = new Set(['tildes_enie', 'signos', 'numeros', 'codigo', 'weak']);
+
+  function applyExerciseParams(searchStr) {
+    try {
+      const params = new URLSearchParams(searchStr || '');
+      if (mode === 'curso') {
+        const lec = (params.get('leccion') || '').toUpperCase();
+        if (VALID_LESSON_IDS.has(lec)) {
+          currentLessonId = lec;
+          if (lessonSel) lessonSel.value = lec;
+          return true;
+        }
+      } else if (mode === 'laboratorio') {
+        const drill = params.get('drill') || '';
+        if (VALID_DRILL_IDS.has(drill)) {
+          currentDrill = drill;
+          document.querySelectorAll('[data-drill]').forEach((b) =>
+            b.classList.toggle('is-active', b.dataset.drill === drill)
+          );
+          return true;
+        }
+      }
+    } catch {
+      // Ignorar parámetros de URL malformados
+    }
+    return false;
+  }
+
+  if (resRecLinkEl) {
+    resRecLinkEl.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      try {
+        const dest = new URL(resRecLinkEl.getAttribute('href') || '', window.location.origin);
+        if (dest.pathname === window.location.pathname && applyExerciseParams(dest.search)) {
+          e.preventDefault();
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState(null, '', `${dest.pathname}${dest.search}`);
+          }
+          loadTextForCurrentMode();
+          hiddenIn.focus();
+        }
+      } catch {
+        // Dejar navegación estándar si la URL es relativa en un entorno sin origin
+      }
+    });
+  }
+
   // Arrancar estudio
   buildKeyboard();
   HandsOverlay.init();
@@ -1132,6 +1469,7 @@
     .then((r) => r.json())
     .then((data) => {
       lessonsData = data;
+      applyExerciseParams(window.location.search);
       loadTextForCurrentMode();
       applyHeatmap();
     });
