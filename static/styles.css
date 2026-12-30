@@ -311,6 +311,100 @@ h1 {
 .metric strong { font-size: 1.15rem; color: var(--ink); }
 .metric-amber strong { color: var(--amber-bright); }
 
+.help-trigger {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--chassis-deep);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+}
+
+.help-trigger:hover,
+.help-trigger.is-active {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+  background: rgba(249, 115, 22, 0.16);
+}
+
+.help-trigger:focus-visible,
+.help-close:focus-visible,
+.btn-rec-link:focus-visible {
+  outline: 2px solid var(--amber-bright);
+  outline-offset: 2px;
+}
+
+.metrics-help-panel {
+  background: var(--chassis-deep);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--amber);
+  border-radius: 12px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metrics-help-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--amber-bright);
+}
+
+.help-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.help-close:hover {
+  border-color: var(--amber);
+  color: var(--ink);
+}
+
+.metrics-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+}
+
+.metrics-help-grid dt {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--key-ivory);
+  margin-bottom: 2px;
+}
+
+.metrics-help-grid dd {
+  font-size: 0.79rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
+}
+
+.metrics-help-grid dd strong {
+  color: var(--ink);
+}
+
 /* =========================================================
    PANTALLA DE ESCRITURA
    ========================================================= */
@@ -467,6 +561,56 @@ h1 {
 .result-kpis span { font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase; }
 .result-kpis strong { font-size: 1.5rem; color: var(--amber-bright); }
 .res-note { font-size: 0.84rem; color: var(--ink-muted); }
+
+.res-rec {
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.45);
+  border-radius: 11px;
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.res-rec-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 260px;
+}
+
+.res-rec-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber-bright);
+}
+
+.res-rec-copy p {
+  font-size: 0.85rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.btn-rec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--key-ivory);
+  color: var(--key-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 9px;
+  box-shadow: 0 3px 0 var(--key-ivory-edge);
+  transition: transform 0.1s ease, filter 0.14s ease;
+}
+
+.btn-rec-link:hover { filter: brightness(1.04); }
+.btn-rec-link:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--key-ivory-edge); }
 
 /* =========================================================
    ASIGNACIÓN DE COLOR POR DEDO (--fc) PARA TECLAS Y MANOS
@@ -847,7 +991,7 @@ details p { margin-top: 8px; font-size: 0.88rem; color: var(--ink-muted); }
 
 @media (max-width: 600px) {
   .header-inner { flex-direction: column; align-items: flex-start; }
-  .modes-grid, .modes-3, .lesson-grid { grid-template-columns: 1fr; }
+  .modes-grid, .modes-3, .lesson-grid, .metrics-help-grid { grid-template-columns: 1fr; }
   .studio-deck { padding: 14px; }
   .typing-stage { padding: 16px; }
 }

@@ -89,6 +89,7 @@
       <div class="metric"><span>WPM</span><strong id="stat-wpm" class="mono">0</strong></div>
       <div class="metric"><span>Precisión</span><strong id="stat-acc" class="mono">100%</strong></div>
       <div class="metric metric-amber"><span>Tiempo</span><strong id="stat-time" class="mono">00:00</strong></div>
+      <button type="button" id="btn-metrics-help" class="help-trigger" aria-expanded="false" aria-controls="metrics-help-panel" title="¿Qué significan PPM, WPM e ISO?" aria-label="Ver significado de las siglas PPM, WPM e ISO">?</button>
     </div>
 
     <div class="tool-group">
@@ -98,6 +99,32 @@
       <button type="button" id="btn-restart" class="btn-amber-sm">↻ Reiniciar</button>
     </div>
 
+  </div>
+
+  <!-- Glosario desplegable de siglas -->
+  <div id="metrics-help-panel" class="metrics-help-panel" role="region" aria-label="Significado de siglas y métricas" hidden>
+    <div class="metrics-help-head">
+      <strong>¿Qué significan las siglas del estudio?</strong>
+      <button type="button" id="btn-close-metrics-help" class="help-close" aria-label="Cerrar ayuda de siglas">✕</button>
+    </div>
+    <dl class="metrics-help-grid">
+      <div>
+        <dt class="mono">PPM</dt>
+        <dd><strong>Pulsaciones Por Minuto:</strong> total de caracteres correctos (letras, tildes, espacios y signos) escritos por minuto. Es la referencia estándar en España.</dd>
+      </div>
+      <div>
+        <dt class="mono">PPM Netas</dt>
+        <dd><strong>Pulsaciones Netas por Minuto:</strong> velocidad resultante tras descontar la penalización por cada fallo según las bases de examen (modo Oposiciones).</dd>
+      </div>
+      <div>
+        <dt class="mono">WPM</dt>
+        <dd><strong>Words Per Minute</strong> (Palabras Por Minuto): medida internacional donde 1 palabra estándar equivale a 5 pulsaciones (<span class="mono">WPM = PPM ÷ 5</span>).</dd>
+      </div>
+      <div>
+        <dt class="mono">ISO (es-ES)</dt>
+        <dd><strong>Teclado Español ISO:</strong> distribución física oficial en España con tecla <span class="mono">Ñ</span>, tilde en 2 pasos (<span class="mono">´</span> + vocal), <span class="mono">¿? ¡!</span> y <span class="mono">Enter</span> vertical.</dd>
+      </div>
+    </dl>
   </div>
 
   <!-- Área de escritura -->
@@ -126,6 +153,13 @@
       <div><span>WPM</span><strong id="res-wpm" class="mono">0</strong></div>
       <div><span>Precisión</span><strong id="res-acc" class="mono">100%</strong></div>
       <div><span>Errores</span><strong id="res-err" class="mono">0</strong></div>
+    </div>
+    <div id="res-recommendation" class="res-rec" hidden>
+      <div class="res-rec-copy">
+        <span class="res-rec-badge">Diagnóstico de errores graves</span>
+        <p id="res-rec-desc"></p>
+      </div>
+      <a id="res-rec-link" href="/practicar-teclas-dificiles/?drill=weak" class="btn-rec-link">Practicar ejercicio recomendado →</a>
     </div>
     <p id="res-weak-note" class="res-note"></p>
   </div>
